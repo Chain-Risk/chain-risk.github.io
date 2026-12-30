@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case File: hackme.enc — Chain-Risk Interactive Lab</title>
+  <meta name="description" content="Play a self-hosted interactive supply-chain investigation game using chainrisk CLI and ChainRisk-Lens commands to diagnose a compromised dependency reaching hackme.enc.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base=".">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="3.2" style="color:var(--accent)"/>
+            <rect x="20.5" y="10.5" width="7" height="7" rx="1" fill="var(--amber)"/>
+          </svg>
+        </span>
+        <span>Chain-Risk</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a class="active" href="game.html">Game</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#status">Status</a></li>
+      </ul>
+      <div class="nav-spacer"></div>
+      <div class="search-wrap" role="search">
+        <div class="search-input-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="site-search" class="search-input" type="search" placeholder="Search..." autocomplete="off" aria-label="Search site">
+          <span class="search-kbd">/</span>
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" type="button" aria-label="Open search" aria-expanded="false" data-search-toggle>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Toggle color theme" data-theme-toggle>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+        <a class="nav-cta" href="docs.html">Try it</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-search-bar" class="mobile-search-bar" role="search">
+    <div class="search-input-box">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input id="mobile-site-search" class="search-input" type="search" placeholder="Search products, docs, blogs..." autocomplete="off" aria-label="Search site mobile">
+    </div>
+    <div id="mobile-search-results" class="mobile-search-results" role="listbox"></div>
+  </div>
+
+  <main id="main">
+    <section class="section section-tight">
+      <div class="container">
+        <div class="game-top">
+          <div>
+            <p class="game-eyebrow">Interactive lab · 100% browser-based · offline simulation</p>
+            <h1 class="section-title" style="font-size: clamp(1.9rem, 3.8vw, 2.75rem); margin-bottom:0.55rem;">Case file: <code>hackme.enc</code></h1>
+            <p class="section-lead" style="margin-bottom:0;">
+              A repository contains an encrypted credentials bundle named <code>hackme.enc</code>. A recent PR added several new dependencies — and one of them is compromised. Choose the right <code>chainrisk</code> CLI and <code>ChainRisk-Lens</code> commands (A, B, C, or D) to trace the risk path, verify the evidence, and read what needs immediate attention.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Mission status">
+            <div class="hud-stat">
+              <span class="hud-label">Step</span>
+              <span class="hud-value" id="hud-step">1 / 5</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">First-try</span>
+              <span class="hud-value" id="hud-streak">0 / 5</span>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" id="game-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="game-progress" role="progressbar" aria-label="Investigation progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="game-progress-fill" id="game-progress-fill"></div>
+        </div>
+
+        <div class="game-grid">
+          <!-- Left: Investigation Console -->
+          <div class="game-console">
+            <div class="game-brief">
+              <span class="glyph glyph-wip" aria-hidden="true"></span>
+              <span><strong>Scenario brief:</strong> <code>hackme.cdx.json</code> (CycloneDX 1.6) maps <code>hackme.enc</code> and 6 packages: <code>vault-cli</code>, <code>crypto-wrap</code>, <code>env-sync</code>, <code>key-agent</code>, <code>fmt-lite</code>, and newly added <code>codec-fast@1.0.4</code> (demo advisory <code>ADV-DEMO-01</code>). Fictional training data — no real secrets or exploit payloads.</span>
+            </div>
+
+            <div id="game-stage" class="game-card" aria-live="polite">
+              <div class="game-stage-meta">
+                <span id="stage-tool" class="stage-tool">chainrisk CLI</span>
+                <span id="stage-tag" class="stage-tag">Round 1 of 5</span>
+              </div>
+              <h2 id="stage-title" class="stage-title">Loading mission…</h2>
+              <p id="stage-prompt" class="stage-prompt"></p>
+
+              <div id="mcq-list" class="mcq-list" role="group" aria-label="Command options"></div>
+
+              <div id="terminal-panel" class="game-terminal" hidden>
+                <div class="game-terminal-head">
+                  <span id="terminal-cmd-label">simulated stdout</span>
+                  <span id="terminal-status" class="terminal-badge">READY</span>
+                </div>
+                <pre id="terminal-out"></pre>
+              </div>
+
+              <div id="stage-feedback" class="stage-feedback" hidden></div>
+
+              <div class="stage-actions">
+                <button class="btn btn-outline btn-sm" type="button" id="hint-btn">Show hint</button>
+                <button class="btn btn-primary" type="button" id="next-btn" hidden>Next round →</button>
+              </div>
+            </div>
+
+            <!-- Final ChainRisk-Lens Verdict -->
+            <section id="verdict-card" class="verdict-card" hidden aria-live="polite">
+              <div class="verdict-head">
+                <div>
+                  <span class="verdict-badge">CRITICAL · EVIDENCE VERIFIED</span>
+                  <h2 style="margin:0.45rem 0 0.2rem; font-size:1.45rem; letter-spacing:-0.02em;">ChainRisk-Lens Incident Briefing</h2>
+                  <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);" id="verdict-rank">Rank: Supply-Chain Responder</p>
+                </div>
+                <div class="verdict-score-box">
+                  <span class="hud-label">Final score</span>
+                  <span class="verdict-score" id="verdict-score">0 / 500</span>
+                </div>
+              </div>
+
+              <div class="verdict-grid">
+                <div class="verdict-block">
+                  <h3>What is going on</h3>
+                  <p>
+                    The newly introduced package <code>codec-fast@1.0.4</code> carries a high-risk demo advisory (<code>ADV-DEMO-01</code>) and sits on a direct runtime path into <code>hackme.enc</code>:
+                    <code>codec-fast@1.0.4 → crypto-wrap → vault-cli → hackme.enc</code>.
+                    Meanwhile, <code>fmt-lite@2.1.0</code> only connects to logging utilities and does <strong>not</strong> touch the encrypted credential pipeline.
+                  </p>
+                </div>
+                <div class="verdict-block">
+                  <h3>What needs immediate attention</h3>
+                  <ol>
+                    <li><strong>Block the merge &amp; replace <code>codec-fast@1.0.4</code>:</strong> Pin a clean release or remove the package from the PR branch before rebuilding.</li>
+                    <li><strong>Rotate exposed secrets:</strong> Assume any credentials decrypted or processed inside a build that loaded <code>codec-fast@1.0.4</code> require rotation.</li>
+                    <li><strong>Add offline CI gates:</strong> Commit a <code>.chainrisk.json</code> policy running <code>chainrisk diff</code> and <code>chainrisk-lens analyze --allow-dangling --fail-on-impact=3</code> on every PR, and inspect suspicious artifacts inside an isolated <code>OpenMachine</code> microVM.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="verdict-verify">
+                <span><strong>Evidence check:</strong> passed</span>
+                <span><strong>Cited nodes:</strong> <code>codec-fast</code>, <code>crypto-wrap</code>, <code>vault-cli</code>, <code>hackme.enc</code></span>
+                <span><strong>Unverified IDs:</strong> <code>0</code></span>
+                <span><strong>Provider:</strong> <code>ollama / chainrisk-lens-ft:v1</code> (local, zero login)</span>
+              </div>
+
+              <div class="stage-actions" style="margin-top:1.25rem;">
+                <button class="btn btn-primary" type="button" id="replay-btn">Play again</button>
+                <a class="btn btn-outline" href="docs.html#chainrisk-cli">Read CLI docs</a>
+                <a class="btn btn-outline" href="docs.html#lens-auth">Set up ChainRisk-Lens</a>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right: Live Graph & Evidence Board -->
+          <aside class="game-sidebar" aria-label="Dependency graph and evidence board">
+            <div class="graph-panel">
+              <div class="game-side-head">
+                <span>Target topology</span>
+                <span class="game-side-state" id="graph-state">Awaiting inspect</span>
+              </div>
+              <svg id="case-graph" class="graph-svg" viewBox="0 0 420 278" role="img" aria-label="Dependency graph connecting codec-fast to hackme.enc">
+                <!-- Edges -->
+                <path class="graph-edge" data-case-edge="codec-fast->crypto-wrap" d="M 118 58 C 148 58, 148 84, 172 84"/>
+                <path class="graph-edge" data-case-edge="key-agent->crypto-wrap" d="M 118 124 C 148 124, 148 94, 172 94"/>
+                <path class="graph-edge" data-case-edge="fmt-lite->env-sync" d="M 118 202 C 148 202, 148 202, 172 202"/>
+                <path class="graph-edge" data-case-edge="crypto-wrap->vault-cli" d="M 278 88 C 298 88, 298 110, 312 110"/>
+                <path class="graph-edge" data-case-edge="env-sync->vault-cli" d="M 278 202 C 300 202, 300 124, 312 124"/>
+                <path class="graph-edge" data-case-edge="vault-cli->hackme.enc" d="M 362 136 L 362 178"/>
+
+                <text x="16" y="24" font-size="9.5" fill="var(--ink-muted)" font-family="var(--font-mono)">DEPENDENCIES</text>
+                <text x="172" y="24" font-size="9.5" fill="var(--ink-muted)" font-family="var(--font-mono)">MID-TIER</text>
+                <text x="312" y="24" font-size="9.5" fill="var(--ink-muted)" font-family="var(--font-mono)">TARGET FILE</text>
+
+                <!-- Nodes -->
+                <g class="graph-node" data-case-node="codec-fast">
+                  <rect x="14" y="40" width="104" height="36" rx="3"/>
+                  <text x="66" y="55" text-anchor="middle">codec-fast</text>
+                  <text x="66" y="68" text-anchor="middle" style="font-size:9px;opacity:.75">@1.0.4 · NEW</text>
+                </g>
+                <g class="graph-node" data-case-node="key-agent">
+                  <rect x="14" y="106" width="104" height="36" rx="3"/>
+                  <text x="66" y="128" text-anchor="middle">key-agent</text>
+                </g>
+                <g class="graph-node" data-case-node="fmt-lite">
+                  <rect x="14" y="184" width="104" height="36" rx="3"/>
+                  <text x="66" y="206" text-anchor="middle">fmt-lite</text>
+                </g>
+
+                <g class="graph-node" data-case-node="crypto-wrap">
+                  <rect x="172" y="70" width="106" height="36" rx="3"/>
+                  <text x="225" y="92" text-anchor="middle">crypto-wrap</text>
+                </g>
+                <g class="graph-node" data-case-node="env-sync">
+                  <rect x="172" y="184" width="106" height="36" rx="3"/>
+                  <text x="225" y="206" text-anchor="middle">env-sync</text>
+                </g>
+
+                <g class="graph-node" data-case-node="vault-cli">
+                  <rect x="312" y="98" width="96" height="38" rx="3"/>
+                  <text x="360" y="121" text-anchor="middle">vault-cli</text>
+                </g>
+                <g class="graph-node" data-case-node="hackme.enc">
+                  <rect x="308" y="178" width="104" height="44" rx="3"/>
+                  <text x="360" y="198" text-anchor="middle">hackme.enc</text>
+                  <text x="360" y="212" text-anchor="middle" style="font-size:8.8px;opacity:.78">encrypted</text>
+                </g>
+
+                <text x="14" y="258" font-size="9.2" fill="var(--ink-muted)" font-family="var(--font-mono)">Dangling ref: optional-telemetry (resolved in Lens via --allow-dangling)</text>
+              </svg>
+            </div>
+
+            <div class="evidence-panel">
+              <div class="game-side-head">
+                <span>Evidence board</span>
+                <span id="evidence-count" class="game-side-state">0 / 5 clues</span>
+              </div>
+              <ul id="evidence-list" class="evidence-list">
+                <li class="evidence-empty">Run the right command in each round to collect verified evidence.</li>
+              </ul>
+            </div>
+
+            <p class="hero-note" style="font-size:0.8rem;">
+              Tip: press keys <code>A</code>–<code>D</code> (or <code>1</code>–<code>4</code>) to choose quickly. All commands match the real <code>chainrisk v1.2.1</code> and <code>ChainRisk-Lens v1.0.0</code> CLIs.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0; padding-top:0;">
+        <span>© 2026 Chain-Risk · Apache 2.0</span>
+        <span><a href="index.html">Home</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/Chain-Risk" target="_blank" rel="noopener">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/game.js"></script>
+</body>
+</html>

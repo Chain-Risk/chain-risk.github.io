@@ -82,5 +82,12 @@
     "url": "docs.html#security",
     "keywords": "zero deps os.Root O_NOFOLLOW safeout sanitize exit codes 0 1 2 3 4 dco apache 2.0",
     "snippet": "Shared security invariants across Chain-Risk: zero external Go dependencies, os.Root confinement, O_NOFOLLOW, atomic writes, terminal sanitization, and deterministic exit codes 0-4."
+  },
+  {
+    "title": "Case File: hackme.enc (Interactive Game)",
+    "kind": "Game",
+    "url": "game.html",
+    "keywords": "game lab interactive quiz mcq hackme encrypted credentials compromised dependency codec-fast inspect blast diff chainrisk-lens investigate ollama",
+    "snippet": "Self-hosted browser investigation game: pick A/B/C/D chainrisk CLI and ChainRisk-Lens commands to trace a compromised dependency hitting hackme.enc and verify the AI verdict."
   }
 ]
