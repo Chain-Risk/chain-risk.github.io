@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducing chainrisk v1.2.0 — Chain-Risk Blog</title>
+  <meta name="description" content="chainrisk v1.2.0 ships SPDX and CycloneDX license/copyleft detection, offline FIRST EPSS and CISA KEV enrichment, fleet mode, policy profiles, and Cosign-signed GHCR images.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-base="..">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.png" alt="Chain-Risk logo">
+        <span>Chain-Risk</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../docs.html">Docs</a></li>
+        <li><a class="active" href="../blog.html">Blog</a></li>
+        <li><a href="../index.html#products">Products</a></li>
+      </ul>
+      <div class="nav-spacer"></div>
+      <div class="search-wrap" role="search">
+        <div class="search-input-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="site-search" class="search-input" type="search" placeholder="Search docs, tools, blogs..." autocomplete="off" aria-label="Search site">
+          <span class="search-kbd">⌘K</span>
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Toggle color theme" data-theme-toggle>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/Chain-Risk" aria-label="Chain-Risk on GitHub" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <p class="breadcrumb"><a href="../blog.html">← All Blog Posts</a></p>
+    <header class="article-header">
+      <div class="blog-meta">
+        <span class="tag tag-ok">Release</span>
+        <time datetime="2026-12-30">2026-12-30</time>
+        <span>5 min read</span>
+        <span>Chain-Risk Maintainers</span>
+      </div>
+      <h1>Introducing chainrisk v1.2.0: License Governance, Offline EPSS &amp; KEV, and Fleet Analysis</h1>
+      <p class="article-lead">
+        Our latest release turns <code>chainrisk</code> from a single-SBOM blast-radius CLI into a fleet-ready supply-chain governance tool — without adding a single external Go dependency or network call.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        With <code>v1.0.0</code> locking down our CLI surface, exit codes (<code>0–4</code>), SARIF v2.1.0 output, and JSON <code>schemaVersion: "v1"</code> contract, <strong><code>chainrisk v1.2.0</code></strong> focuses on the four capabilities teams ask for most when moving from pilot scans to organization-wide CI gates:
+      </p>
+      <ol>
+        <li>SPDX &amp; CycloneDX license parsing with automated copyleft detection.</li>
+        <li>Offline FIRST EPSS and CISA KEV exploit-intelligence enrichment.</li>
+        <li>Multi-SBOM <code>chainrisk fleet</code> analysis across microservice directories.</li>
+        <li>Built-in policy profiles (<code>strict</code>, <code>balanced</code>, <code>audit-only</code>) plus keyless Cosign signing on GHCR container images.</li>
+      </ol>
+
+      <h2>1. License IR &amp; Copyleft Gating (<code>--fail-on-copyleft</code>)</h2>
+      <p>
+        <code>chainrisk</code> now extracts <code>licenseConcluded</code> and <code>licenseDeclared</code> from SPDX 2.3 JSON alongside <code>licenses[]</code> (<code>expression</code>, <code>license.id</code>, and <code>license.name</code>) from CycloneDX JSON. Copyleft and weak-copyleft families — <code>AGPL</code>, <code>GPL</code>, <code>LGPL</code>, <code>SSPL</code>, <code>CPL</code>, <code>CDDL</code>, <code>EPL</code>, and <code>MPL</code> — are flagged automatically in:
+      </p>
+      <ul>
+        <li>The new <strong>LICENSE BREAKDOWN</strong> chart inside <code>chainrisk metrics</code> (text and Markdown).</li>
+        <li>Per-service <code>copyleft=</code> summaries inside <code>chainrisk fleet</code>.</li>
+        <li>CI policy gates via <code>--fail-on-copyleft</code> or <code>"failOnCopyleft": true</code> (deterministic exit code <code>3</code>).</li>
+      </ul>
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy>Copy</button>
+        <pre><code>chainrisk metrics sbom.cdx.json --fail-on-copyleft</code></pre>
+      </div>
+
+      <h2>2. Offline EPSS &amp; CISA KEV Enrichment</h2>
+      <p>
+        Severity scores alone create alert fatigue. In <code>v1.2.0</code>, <code>internal/vuln/intel.go</code> loads local snapshots of <strong>FIRST EPSS</strong> (CSV or JSON) and the <strong>CISA Known Exploited Vulnerabilities (KEV)</strong> catalog to sharpen <code>blast --score</code> and <code>metrics</code> risk scores — completely offline.
+      </p>
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy>Copy</button>
+        <pre><code>chainrisk blast sbom.json \
+  --target pkg:npm/lodash@4.17.20 \
+  --vuln-report trivy-report.json \
+  --epss epss_scores.csv \
+  --kev known_exploited_vulnerabilities.json \
+  --score --show-paths</code></pre>
+      </div>
+      <p>
+        Exploit-intel multipliers are intentionally bounded (capped at <code>1.4×</code>) so reachability and propagation depth remain central, and OpenVEX <code>not_affected</code> / <code>fixed</code> suppressions always override a package's score back to <code>0.0/100 MINIMAL</code>.
+      </p>
+
+      <h2>3. Cross-Service <code>chainrisk fleet</code> Mode</h2>
+      <p>
+        Knowing one library affects 40 packages inside a single service is helpful; knowing it silently underpins 12 microservices across your org changes how you prioritize upgrades. <code>chainrisk fleet</code> accepts any mix of SBOM files and directories and ranks shared dependencies hitting multiple services in a single pass (<code>text</code>, <code>json</code>, or PR-ready <code>markdown</code>).
+      </p>
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy>Copy</button>
+        <pre><code>chainrisk fleet ./services-sboms/ --format markdown --top 15</code></pre>
+      </div>
+
+      <h2>4. Policy Profiles, 50,000-Node Diffs &amp; Signed Containers</h2>
+      <ul>
+        <li><strong>Built-in policy profiles:</strong> Start a <code>.chainrisk.json</code> file with <code>"extends": "strict" | "balanced" | "audit-only"</code> and override only the thresholds you want to customize.</li>
+        <li><strong>10× larger PR diffs:</strong> Raised the <code>diff</code> set-delta node cap from <code>5,000</code> to <strong><code>50,000</code> nodes</strong> so large monorepo and container SBOMs keep exact <code>newlyImpacted</code> / <code>noLongerImpacted</code> deltas.</li>
+        <li><strong>Keyless Cosign GHCR signing:</strong> Container images pushed by <code>.github/workflows/docker.yml</code> are now signed via GitHub OIDC keyless Cosign (SHA-pinned <code>sigstore/cosign-installer@v3.8.2</code>).</li>
+        <li><strong>Newcomer docs &amp; PR helper:</strong> Added <code>docs/CAPABILITIES.md</code> and a ready-to-copy <code>examples/pr-comment-workflow.yml</code>.</li>
+      </ul>
+
+      <h2>Upgrade Today</h2>
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy>Copy</button>
+        <pre><code>go install github.com/Chain-Risk/chainrisk/cmd/chainrisk@v1.2.0
+# or pull the signed container image
+docker pull ghcr.io/chain-risk/chainrisk:v1.2.0</code></pre>
+      </div>
+      <div class="callout">
+        Read the companion engineering post: <a href="offline-intel-and-fleet-scale.html">Zero-Network Risk Intelligence: How chainrisk v1.2.0 Scales From Single PRs to Fleets →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Chain-Risk · Licensed under Apache 2.0</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../blog.html">Blog</a>
+        <a href="https://github.com/Chain-Risk/chainrisk/releases/tag/v1.2.0" target="_blank" rel="noopener">v1.2.0 Release</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

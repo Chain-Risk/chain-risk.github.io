@@ -1,0 +1,86 @@
+[
+  {
+    "title": "chainrisk CLI (v1.2.0)",
+    "kind": "Product",
+    "url": "docs.html#chainrisk-cli",
+    "keywords": "cli sbom spdx cyclonedx blast radius chokepoints diff metrics fleet sarif mermaid cosign offline zero dependencies",
+    "snippet": "Fast, offline, zero-dependency Go CLI that maps SBOMs (SPDX 2.3/3.0, CycloneDX 1.4-1.7), scores blast radius with EPSS & CISA KEV, detects copyleft licenses, and runs fleet analysis."
+  },
+  {
+    "title": "ChainRisk-Lens",
+    "kind": "Product",
+    "url": "docs.html#chainrisk-lens",
+    "keywords": "lens ai investigator ollama local fine-tuned claude gpt grok gemini openai-compat byoc auth login markdown json hybrid fallback",
+    "snippet": "CycloneDX impact analysis paired with optional evidence-validated AI investigation supporting local Ollama/fine-tuned models, Claude, GPT, Grok, Gemini, and secure BYOC auth."
+  },
+  {
+    "title": "OpenMachine (v1.0.x)",
+    "kind": "Product",
+    "url": "docs.html#openmachine",
+    "keywords": "openmachine firecracker kvm microvm wolfi os af_vsock snapshot hibernation finops web desktop checkpoint fork",
+    "snippet": "Minimal cloud-native personal Linux workstation built on Wolfi OS, Firecracker KVM microVMs, AF_VSOCK, 0.33s snapshot wake, CoW clones, FinOps idle freezing, and Web Desktop."
+  },
+  {
+    "title": "Introducing chainrisk v1.2.0: License Governance, Offline EPSS & KEV, and Fleet Analysis",
+    "kind": "Blog",
+    "url": "blog/chainrisk-v1-2-release.html",
+    "keywords": "v1.2.0 release blog license copyleft agpl gpl lgpl sspl epss kev fleet policy profile strict balanced audit-only cosign ghcr",
+    "snippet": "Release notes deep dive covering SPDX/CycloneDX license IR, --fail-on-copyleft, offline EPSS and CISA KEV enrichment, chainrisk fleet mode, policy profiles, and keyless Cosign image signing."
+  },
+  {
+    "title": "Zero-Network Risk Intelligence: Scaling chainrisk v1.2.0 From Single PRs to Fleets",
+    "kind": "Blog",
+    "url": "blog/offline-intel-and-fleet-scale.html",
+    "keywords": "v1.2.0 blog architecture offline epss kev scoring 1.4x openvex scc bitset 50000 nodes diff performance",
+    "snippet": "Inside how chainrisk v1.2.0 keeps zero net/http imports while combining depth decay, edge weights, EPSS/KEV boosts (capped at 1.4x), OpenVEX overrides, and 50,000-node diff scaling."
+  },
+  {
+    "title": "Getting Started & Verification",
+    "kind": "Docs",
+    "url": "docs.html#getting-started",
+    "keywords": "install go install docker ghcr cosign verify-release homebrew",
+    "snippet": "Install chainrisk via go install, GHCR container image, or Cosign-verified static release archives for Linux, macOS, and Windows."
+  },
+  {
+    "title": "chainrisk CLI Commands & Flags",
+    "kind": "Docs",
+    "url": "docs.html#cli-commands",
+    "keywords": "inspect sbom-info blast score chokepoints diff metrics fleet policy check explain completion epss kev fail-on-copyleft",
+    "snippet": "Reference for inspect, metrics, blast --score, chokepoints, diff, fleet, policy check|explain, and shell completions."
+  },
+  {
+    "title": "Supported Input & Output Formats",
+    "kind": "Docs",
+    "url": "docs.html#formats",
+    "keywords": "spdx 2.3 spdx 3.0 cyclonedx trivy grype osv openvex sarif mermaid dot markdown json schemaVersion v1",
+    "snippet": "SBOM input formats, offline vulnerability/VEX/EPSS/KEV snapshots, and text, JSON v1, SARIF 2.1.0, Markdown, Mermaid, and Graphviz DOT outputs."
+  },
+  {
+    "title": "Policy Profiles & Expiring Waivers",
+    "kind": "Docs",
+    "url": "docs.html#policy",
+    "keywords": "chainrisk.json extends strict balanced audit-only waiver expires fail-on-expired",
+    "snippet": "Configure .chainrisk.json with strict, balanced, or audit-only profiles, explicit threshold overrides, and expiring waivers."
+  },
+  {
+    "title": "ChainRisk-Lens Multi-Provider AI & BYOC Auth",
+    "kind": "Docs",
+    "url": "docs.html#lens-auth",
+    "keywords": "auth login status logout credentials 0600 provider claude gpt grok gemini ollama allow-remote fallback-provider allow-dangling",
+    "snippet": "Run local Ollama or fine-tuned models with zero login, or authenticate with Claude, GPT, Grok, Gemini using hidden TTY prompts and 0600 storage."
+  },
+  {
+    "title": "OpenMachine Quick Start & Architecture",
+    "kind": "Docs",
+    "url": "docs.html#openmachine-arch",
+    "keywords": "openmachine-hostd openmachine-edge openmachine-agent wolfi rootfs dev desktop fork checkpoint secrets schedule",
+    "snippet": "Launch Firecracker microVMs with persistent /home/dev volumes, 0.33s snapshot wake, RAM-only secrets, and browser VNC desktop."
+  },
+  {
+    "title": "Security Model & Trust Boundaries",
+    "kind": "Docs",
+    "url": "docs.html#security",
+    "keywords": "zero deps os.Root O_NOFOLLOW safeout sanitize exit codes 0 1 2 3 4 dco apache 2.0",
+    "snippet": "Shared security invariants across Chain-Risk: zero external Go dependencies, os.Root confinement, O_NOFOLLOW, atomic writes, terminal sanitization, and deterministic exit codes 0-4."
+  }
+]

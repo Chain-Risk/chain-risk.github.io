@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Blog — Chain-Risk</title>
+  <meta name="description" content="Release announcements and engineering deep dives from the Chain-Risk open-source organization, including chainrisk CLI v1.2.0.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base=".">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Chain-Risk logo">
+        <span>Chain-Risk</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a class="active" href="blog.html">Blog</a></li>
+        <li><a href="index.html#products">Products</a></li>
+      </ul>
+      <div class="nav-spacer"></div>
+      <div class="search-wrap" role="search">
+        <div class="search-input-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="site-search" class="search-input" type="search" placeholder="Search docs, tools, blogs..." autocomplete="off" aria-label="Search site">
+          <span class="search-kbd">⌘K</span>
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Toggle color theme" data-theme-toggle>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/Chain-Risk" aria-label="Chain-Risk on GitHub" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Chain-Risk Engineering Blog</p>
+          <h1 style="font-size: clamp(2rem, 3.6vw, 2.65rem); letter-spacing: -0.03em; margin: 0 0 0.5rem;">Releases &amp; Technical Notes</h1>
+          <p>Deep dives into offline supply-chain analysis, reproducible security engineering, and isolated developer infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter posts by tag">
+        <button class="filter-chip active" type="button" data-filter="all">All posts</button>
+        <button class="filter-chip" type="button" data-filter="release">Release</button>
+        <button class="filter-chip" type="button" data-filter="v1.2.0">v1.2.0</button>
+        <button class="filter-chip" type="button" data-filter="architecture">Architecture</button>
+        <button class="filter-chip" type="button" data-filter="security">Security</button>
+      </div>
+
+      <div class="blog-grid">
+        <article class="card blog-card" data-tags="release v1.2.0 security">
+          <div class="blog-meta">
+            <span class="tag tag-ok">Release</span>
+            <time datetime="2026-12-30">2026-12-30</time>
+            <span>5 min read</span>
+            <span>chainrisk v1.2.0</span>
+          </div>
+          <h3><a href="blog/chainrisk-v1-2-release.html">Introducing chainrisk v1.2.0: License Governance, Offline EPSS &amp; KEV, and Fleet Analysis</a></h3>
+          <p>A complete tour of what shipped in <code>chainrisk v1.2.0</code>: SPDX &amp; CycloneDX copyleft detection, offline FIRST EPSS and CISA KEV enrichment, cross-service <code>fleet</code> mode, policy profiles, and keyless Cosign signing for GHCR images.</p>
+          <div class="card-footer">
+            <a href="blog/chainrisk-v1-2-release.html">Read full post →</a>
+            <a href="https://github.com/Chain-Risk/chainrisk/releases/tag/v1.2.0" target="_blank" rel="noopener">Release notes</a>
+          </div>
+        </article>
+
+        <article class="card blog-card" data-tags="architecture v1.2.0 security">
+          <div class="blog-meta">
+            <span class="tag">Architecture</span>
+            <time datetime="2026-12-30">2026-12-30</time>
+            <span>6 min read</span>
+            <span>chainrisk v1.2.0</span>
+          </div>
+          <h3><a href="blog/offline-intel-and-fleet-scale.html">Zero-Network Risk Intelligence: Scaling chainrisk v1.2.0 From Single PRs to Fleets</a></h3>
+          <p>How we kept <code>go.sum</code> empty and zero <code>net/http</code> imports while adding EPSS/KEV risk boosts (capped at <code>1.4×</code>), strict OpenVEX overrides, SCC-condensed bitset reachability, and a 10× jump in <code>diff</code> scale (50,000 nodes).</p>
+          <div class="card-footer">
+            <a href="blog/offline-intel-and-fleet-scale.html">Read full post →</a>
+            <a href="docs.html#chainrisk-cli">CLI docs</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Chain-Risk · Licensed under Apache 2.0</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/Chain-Risk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
