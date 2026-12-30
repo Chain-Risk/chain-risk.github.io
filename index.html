@@ -2,237 +2,463 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chain-Risk — Open-Source Supply-Chain Security &amp; Isolated Dev Infrastructure</title>
-  <meta name="description" content="Official home of Chain-Risk: chainrisk CLI v1.2.0 for offline SBOM blast-radius analysis, ChainRisk-Lens for grounded AI investigation, and OpenMachine Firecracker microVMs.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chain-Risk — Supply-Chain Blast Radius &amp; Isolated Dev Infrastructure</title>
+  <meta name="description" content="chainrisk CLI v1.2.1 for offline SBOM blast-radius analysis, ChainRisk-Lens v1.0.0 for grounded AI explanations, and OpenMachine Firecracker microVMs.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-base=".">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Chain-Risk logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="3.2" style="color:var(--accent)"/>
+            <rect x="20.5" y="10.5" width="7" height="7" rx="1" fill="var(--amber)"/>
+          </svg>
+        </span>
         <span>Chain-Risk</span>
       </a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
       <ul class="nav-links">
         <li><a class="active" href="index.html">Home</a></li>
         <li><a href="docs.html">Docs</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#products">Products</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#status">Status</a></li>
       </ul>
       <div class="nav-spacer"></div>
       <div class="search-wrap" role="search">
         <div class="search-input-box">
           <span class="search-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input id="site-search" class="search-input" type="search" placeholder="Search docs, tools, blogs..." autocomplete="off" aria-label="Search site">
-          <span class="search-kbd">⌘K</span>
+          <input id="site-search" class="search-input" type="search" placeholder="Search..." autocomplete="off" aria-label="Search site">
+          <span class="search-kbd">/</span>
         </div>
         <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
       </div>
-      <button class="icon-btn" type="button" aria-label="Toggle color theme" data-theme-toggle>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-      <a class="icon-btn" href="https://github.com/Chain-Risk" aria-label="Chain-Risk on GitHub" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-      </a>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" type="button" aria-label="Open search" aria-expanded="false" data-search-toggle>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Toggle color theme" data-theme-toggle>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+        <a class="nav-cta" href="docs.html">Try it</a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <div id="mobile-search-bar" class="mobile-search-bar" role="search">
+    <div class="search-input-box">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input id="mobile-site-search" class="search-input" type="search" placeholder="Search products, docs, blogs..." autocomplete="off" aria-label="Search site mobile">
+    </div>
+    <div id="mobile-search-results" class="mobile-search-results" role="listbox"></div>
+  </div>
+
+  <main id="main">
+    <!-- Hero: interactive break-a-package simulation -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Open-Source · Apache 2.0 · Zero-Dependency Go Core</p>
-          <h1>Know your blast radius before you merge.</h1>
+          <h1>Your supply chain, mapped before you merge</h1>
           <p class="hero-lead">
-            Chain-Risk builds deterministic supply-chain security tools and hardware-isolated developer workstations:
-            offline SBOM impact analysis with <strong>chainrisk</strong>, evidence-validated AI investigation with
-            <strong>ChainRisk-Lens</strong>, and sub-second Firecracker microVMs with <strong>OpenMachine</strong>.
+            Offline SBOM blast-radius analysis, evidence-validated AI explanations, and isolated Firecracker microVMs — with zero external Go dependencies.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="docs.html">Explore Docs</a>
-            <a class="btn btn-secondary" href="blog/chainrisk-v1-2-release.html">Read v1.2.0 Release Notes</a>
+            <a class="btn btn-primary" href="docs.html">Explore docs</a>
+            <a class="btn btn-outline" href="blog/chainrisk-v1-2-release.html">Read v1.2.0 blog</a>
           </div>
-          <div class="install-bar">
-            <code id="hero-install">go install github.com/Chain-Risk/chainrisk/cmd/chainrisk@latest</code>
-            <button class="copy-btn" type="button" data-copy="hero-install">Copy</button>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-logo-card">
-            <img src="assets/logo.png" alt="ChainRisk brand artwork">
-            <div class="hero-meta">
-              <span>chainrisk v1.2.0</span>
-              <span>Go stdlib only</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="products" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Our Products</h2>
-            <p>Focused, composable tools built around strict trust boundaries, reproducible artifacts, and zero unnecessary runtime dependencies.</p>
+          <p class="sim-control-label">Break any package. See what gets hit.</p>
+          <div class="pkg-buttons" role="group" aria-label="Select compromised package">
+            <button class="pkg-btn active" type="button" data-pkg="lodash">lodash</button>
+            <button class="pkg-btn" type="button" data-pkg="openssl">openssl</button>
+            <button class="pkg-btn" type="button" data-pkg="logger">logger</button>
+            <button class="pkg-btn" type="button" data-pkg="auth-sdk">auth-sdk</button>
+            <button class="pkg-btn" type="button" data-pkg="cart-svc">cart-svc</button>
           </div>
-          <a href="docs.html">Compare &amp; read full docs →</a>
+
+          <p class="hero-note">
+            Free and Apache 2.0 licensed. Static signed binaries for Linux, macOS, and Windows.
+            <a href="#status">How far each tool is</a>
+          </p>
         </div>
 
-        <div class="product-grid">
-          <article class="card">
-            <div class="card-top">
-              <h3>chainrisk CLI</h3>
-              <span class="tag tag-ok">v1.2.0</span>
-            </div>
-            <p>Offline, zero-dependency CLI that maps SPDX 2.3/3.0 and CycloneDX 1.4–1.7 SBOMs and shows exactly what breaks downstream.</p>
-            <ul class="feature-list">
-              <li>Blast-radius scoring with offline EPSS &amp; CISA KEV</li>
-              <li>SPDX/CycloneDX license IR &amp; <code>--fail-on-copyleft</code></li>
-              <li>Multi-SBOM <code>fleet</code> mode &amp; 50,000-node <code>diff</code></li>
-              <li>Policy profiles (<code>strict</code>, <code>balanced</code>, <code>audit-only</code>)</li>
-              <li>SARIF v2.1.0, Mermaid, Markdown &amp; Cosign-signed GHCR</li>
-            </ul>
-            <div class="card-footer">
-              <a href="docs.html#chainrisk-cli">Docs</a>
-              <a href="https://github.com/Chain-Risk/chainrisk" target="_blank" rel="noopener">GitHub →</a>
-            </div>
-          </article>
+        <div class="graph-panel" aria-label="Interactive dependency blast-radius diagram">
+          <svg id="blast-graph" class="graph-svg" viewBox="0 0 460 300" role="img" aria-label="Dependency graph from libraries to services">
+            <!-- Edges -->
+            <path class="graph-edge" data-edge="lodash->auth-sdk" d="M 108 66 C 145 66, 145 96, 178 96"/>
+            <path class="graph-edge" data-edge="lodash->cart-svc" d="M 108 66 C 145 66, 145 196, 178 196"/>
+            <path class="graph-edge" data-edge="openssl->auth-sdk" d="M 108 150 C 145 150, 145 104, 178 104"/>
+            <path class="graph-edge" data-edge="openssl->billing-worker" d="M 108 150 C 200 150, 240 246, 336 246"/>
+            <path class="graph-edge" data-edge="logger->cart-svc" d="M 108 234 C 145 234, 145 204, 178 204"/>
+            <path class="graph-edge" data-edge="logger->ledger-job" d="M 108 234 C 190 278, 280 278, 340 278"/>
+            <path class="graph-edge" data-edge="auth-sdk->checkout-api" d="M 284 96 C 310 96, 310 130, 336 130"/>
+            <path class="graph-edge" data-edge="auth-sdk->billing-worker" d="M 284 104 C 315 104, 315 238, 336 238"/>
+            <path class="graph-edge" data-edge="cart-svc->checkout-api" d="M 284 196 C 310 196, 310 138, 336 138"/>
+            <path class="graph-edge" data-edge="cart-svc->shop-web" d="M 284 204 C 315 204, 315 58, 336 58"/>
+            <path class="graph-edge" data-edge="checkout-api->shop-web" d="M 392 114 L 392 74"/>
+            <path class="graph-edge" data-edge="billing-worker->ledger-job" d="M 392 260 L 392 268"/>
 
-          <article class="card">
-            <div class="card-top">
-              <h3>ChainRisk-Lens</h3>
-              <span class="tag">Active v1</span>
-            </div>
-            <p>Deterministic CycloneDX impact analysis paired with optional, evidence-validated AI investigation for concise developer explanations.</p>
-            <ul class="feature-list">
-              <li>Offline core (<code>analyze</code>) with zero network access</li>
-              <li>Local Ollama / fine-tuned models require no login</li>
-              <li>BYOC support: Claude, GPT, Grok, Gemini &amp; vLLM</li>
-              <li>Hybrid primary→fallback &amp; <code>0600</code> credential store</li>
-              <li>Strict citation validation &amp; PR-ready Markdown/JSON</li>
-            </ul>
-            <div class="card-footer">
-              <a href="docs.html#chainrisk-lens">Docs</a>
-              <a href="https://github.com/Chain-Risk/ChainRisk-Lens" target="_blank" rel="noopener">GitHub →</a>
-            </div>
-          </article>
+            <!-- Column labels -->
+            <text x="60" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">LIBRARIES</text>
+            <text x="231" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">PACKAGES</text>
+            <text x="392" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">SERVICES</text>
 
-          <article class="card">
-            <div class="card-top">
-              <h3>OpenMachine</h3>
-              <span class="tag tag-warn">v1.0.x</span>
-            </div>
-            <p>Cloud-native personal Linux workstation built on Wolfi OS, Firecracker KVM microVMs, <code>AF_VSOCK</code>, and an interactive Web Desktop.</p>
-            <ul class="feature-list">
-              <li><strong>0.33s</strong> snapshot wake &amp; <strong>1.11s</strong> cold boot (KVM CI)</li>
-              <li>CoW <code>fork</code>, checkpoints &amp; persistent <code>/home/dev</code></li>
-              <li>RAM-only secrets &amp; optional Jailer sandboxing</li>
-              <li>FinOps Snapshot-on-Idle hibernation &amp; scheduling</li>
-              <li>Reproducible Wolfi rootfs with SPDX SBOMs</li>
-            </ul>
-            <div class="card-footer">
-              <a href="docs.html#openmachine">Docs</a>
-              <a href="https://github.com/Chain-Risk/OpenMachine" target="_blank" rel="noopener">GitHub →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>How the Stack Fits Together</h2>
-            <p>Each layer enforces its own trust boundary so deterministic evidence never depends on an LLM or live external service.</p>
-          </div>
-        </div>
-        <div class="flow">
-          <div class="flow-step">
-            <div class="flow-num">01 · ISOLATE &amp; BUILD</div>
-            <h3>OpenMachine</h3>
-            <p>Develop and run builds inside hardware-isolated Wolfi Firecracker microVMs that emit reproducible SPDX SBOMs alongside every rootfs.</p>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">02 · MEASURE &amp; GATE</div>
-            <h3>chainrisk CLI</h3>
-            <p>Parse SBOMs offline, correlate Trivy/Grype/OSV/OpenVEX reports with EPSS &amp; KEV snapshots, enforce policy profiles, and gate PRs in CI.</p>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">03 · EXPLAIN &amp; ACT</div>
-            <h3>ChainRisk-Lens</h3>
-            <p>Turn verified dependency paths and embedded vulnerabilities into concise, citation-checked developer summaries via local or BYOC AI models.</p>
+            <!-- Nodes -->
+            <g class="graph-node" data-node="lodash" transform="translate(12,48)">
+              <rect width="96" height="36" rx="3"/><text x="48" y="22" text-anchor="middle">lodash</text>
+            </g>
+            <g class="graph-node" data-node="openssl" transform="translate(12,132)">
+              <rect width="96" height="36" rx="3"/><text x="48" y="22" text-anchor="middle">openssl</text>
+            </g>
+            <g class="graph-node" data-node="logger" transform="translate(12,216)">
+              <rect width="96" height="36" rx="3"/><text x="48" y="22" text-anchor="middle">logger</text>
+            </g>
+            <g class="graph-node" data-node="auth-sdk" transform="translate(178,80)">
+              <rect width="106" height="36" rx="3"/><text x="53" y="22" text-anchor="middle">auth-sdk</text>
+            </g>
+            <g class="graph-node" data-node="cart-svc" transform="translate(178,180)">
+              <rect width="106" height="36" rx="3"/><text x="53" y="22" text-anchor="middle">cart-svc</text>
+            </g>
+            <g class="graph-node" data-node="shop-web" transform="translate(336,38)">
+              <rect width="112" height="36" rx="3"/><text x="56" y="22" text-anchor="middle">shop-web</text>
+            </g>
+            <g class="graph-node" data-node="checkout-api" transform="translate(336,114)">
+              <rect width="112" height="36" rx="3"/><text x="56" y="22" text-anchor="middle">checkout-api</text>
+            </g>
+            <g class="graph-node" data-node="billing-worker" transform="translate(336,224)">
+              <rect width="112" height="36" rx="3"/><text x="56" y="22" text-anchor="middle">billing-worker</text>
+            </g>
+            <g class="graph-node" data-node="ledger-job" transform="translate(336,268)">
+              <rect width="112" height="24" rx="3"/><text x="56" y="16" text-anchor="middle">ledger-job</text>
+            </g>
+          </svg>
+          <div class="graph-readout">
+            <span>Impact: <strong id="sim-count" class="alert-txt">—</strong></span>
+            <span>Max: <strong id="sim-depth">—</strong></span>
+            <span id="sim-path" class="graph-path">Click any package node to inspect its propagation path.</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- One SBOM, three ways -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Latest From the Blog</h2>
-            <p>Engineering notes and release deep dives for <strong>chainrisk CLI v1.2.0</strong>.</p>
+        <h2 class="section-title">One SBOM, three ways</h2>
+        <p class="section-lead">
+          Run the offline CLI, enforce a policy file, or ask ChainRisk-Lens for a citation-verified explanation. Change any option below and every output follows.
+        </p>
+
+        <div class="workbench-controls">
+          <div class="field">
+            <label for="wb-target">Target package</label>
+            <select id="wb-target">
+              <option value="pkg:npm/lodash@4.17.20">lodash@4.17.20</option>
+              <option value="pkg:deb/debian/openssl@3.0.12">openssl@3.0.12</option>
+              <option value="pkg:golang/github.com/acme/jwt-core@1.4.0">jwt-core@1.4.0</option>
+            </select>
           </div>
-          <a href="blog.html">View all posts →</a>
+          <div class="field">
+            <label for="wb-profile">Policy profile</label>
+            <select id="wb-profile">
+              <option value="strict">strict</option>
+              <option value="balanced">balanced</option>
+              <option value="audit-only">audit-only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wb-provider">Lens AI provider</label>
+            <select id="wb-provider">
+              <option value="ollama">ollama (local free)</option>
+              <option value="claude">claude (BYOC)</option>
+              <option value="gpt">gpt (BYOC)</option>
+              <option value="grok">grok (BYOC)</option>
+              <option value="gemini">gemini (BYOC)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wb-intel">Exploit intel</label>
+            <button id="wb-intel" class="toggle-btn" type="button" aria-pressed="true">EPSS + KEV: Included</button>
+          </div>
         </div>
-        <div class="blog-grid">
-          <article class="card blog-card">
-            <div class="blog-meta">
-              <span class="tag tag-ok">Release</span>
-              <time datetime="2026-12-30">2026-12-30</time>
-              <span>5 min read</span>
+
+        <div class="code-grid-3">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>chainrisk CLI</span>
+              <button class="copy-btn" type="button" data-copy="wb-cli-out">Copy</button>
             </div>
-            <h3><a href="blog/chainrisk-v1-2-release.html">Introducing chainrisk v1.2.0: License Governance, Offline EPSS &amp; KEV, and Fleet Analysis</a></h3>
-            <p>Copyleft detection with <code>--fail-on-copyleft</code>, offline exploit-intel scoring, multi-SBOM <code>fleet</code> mode, built-in policy profiles, and keyless Cosign GHCR image signing.</p>
-            <div class="card-footer">
-              <a href="blog/chainrisk-v1-2-release.html">Read article →</a>
+            <pre><code id="wb-cli-out"></code></pre>
+          </div>
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>.chainrisk.json</span>
+              <button class="copy-btn" type="button" data-copy="wb-policy-out">Copy</button>
+            </div>
+            <pre><code id="wb-policy-out"></code></pre>
+          </div>
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>ChainRisk-Lens</span>
+              <button class="copy-btn" type="button" data-copy="wb-lens-out">Copy</button>
+            </div>
+            <pre><code id="wb-lens-out"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- When something is wrong, it says why -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">When something fails, it says why</h2>
+        <p class="section-lead">
+          Deterministic exit codes (<code>0–4</code>) and strict citation checks mean CI blocks only on verified evidence — never on silent assumptions or invented CVEs.
+        </p>
+
+        <div class="alert-box">
+          <strong>Exit 3 · Policy threshold failed:</strong> <code>lodash@4.17.20</code> reaches <code>5</code> downstream components (limit: <code>2</code>). A copyleft finding and an expired waiver are surfaced with exact dates and package keys.
+        </div>
+
+        <div class="code-grid-2">
+          <div class="code-panel">
+            <div class="code-panel-head"><span>In a terminal (chainrisk CLI)</span></div>
+            <pre><code>$ chainrisk blast sbom.cdx.json --target lodash --fail-on-impact=2
+Score: 84.2/100 HIGH  (EPSS 0.91 · CISA KEV)
+chainrisk: policy check failed: downstream impact 5 &gt;= threshold 2
+exit status 3</code></pre>
+          </div>
+          <div class="code-panel">
+            <div class="code-panel-head"><span>Citation guard (ChainRisk-Lens)</span></div>
+            <pre><code>$ chainrisk-lens investigate sbom.cdx.json --target lib --question "CVEs?"
+chainrisk-lens: validate investigation result:
+  finding 0 references vulnerability ID "CVE-2026-9999"
+  not present in supplied evidence
+exit status 1</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-bleed Cobalt Proof Band -->
+    <section class="proof-band">
+      <div class="container">
+        <div class="proof-split">
+          <div>
+            <h2>0 external Go runtime dependencies</h2>
+            <p>
+              Both <code>chainrisk</code> and <code>ChainRisk-Lens</code> run purely on the Go standard library. Empty <code>go.sum</code>, enforced on every PR by <code>depguard</code>, with zero <code>net/http</code> or <code>os/exec</code> calls in the offline core.
+            </p>
+            <p>
+              <a href="https://github.com/Chain-Risk/chainrisk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">All releases and measured benchmarks</a>
+            </p>
+          </div>
+          <div class="monolith-wrap">
+            <svg viewBox="0 0 360 132" role="img" aria-label="Grid representing verified stdlib modules">
+              <rect x="0" y="0" width="360" height="132" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+              <g fill="#eba644">
+                <rect x="18" y="18" width="16" height="10" rx="1"/><rect x="42" y="18" width="16" height="10" rx="1"/><rect x="66" y="18" width="16" height="10" rx="1"/><rect x="90" y="18" width="16" height="10" rx="1"/><rect x="114" y="18" width="16" height="10" rx="1"/><rect x="138" y="18" width="16" height="10" rx="1"/><rect x="162" y="18" width="16" height="10" rx="1"/><rect x="186" y="18" width="16" height="10" rx="1"/><rect x="210" y="18" width="16" height="10" rx="1"/><rect x="234" y="18" width="16" height="10" rx="1"/><rect x="258" y="18" width="16" height="10" rx="1"/><rect x="282" y="18" width="16" height="10" rx="1"/><rect x="306" y="18" width="16" height="10" rx="1"/><rect x="330" y="18" width="12" height="10" rx="1"/>
+                <rect x="18" y="38" width="16" height="10" rx="1"/><rect x="42" y="38" width="16" height="10" rx="1"/><rect x="66" y="38" width="16" height="10" rx="1"/><rect x="90" y="38" width="16" height="10" rx="1"/><rect x="114" y="38" width="16" height="10" rx="1"/><rect x="138" y="38" width="16" height="10" rx="1"/><rect x="162" y="38" width="16" height="10" rx="1"/><rect x="186" y="38" width="16" height="10" rx="1"/><rect x="210" y="38" width="16" height="10" rx="1"/><rect x="234" y="38" width="16" height="10" rx="1"/><rect x="258" y="38" width="16" height="10" rx="1"/><rect x="282" y="38" width="16" height="10" rx="1"/><rect x="306" y="38" width="16" height="10" rx="1"/><rect x="330" y="38" width="12" height="10" rx="1"/>
+                <rect x="18" y="58" width="16" height="10" rx="1"/><rect x="42" y="58" width="16" height="10" rx="1"/><rect x="66" y="58" width="16" height="10" rx="1"/><rect x="90" y="58" width="16" height="10" rx="1"/><rect x="114" y="58" width="16" height="10" rx="1"/><rect x="138" y="58" width="16" height="10" rx="1"/><rect x="162" y="58" width="16" height="10" rx="1"/><rect x="186" y="58" width="16" height="10" rx="1"/><rect x="210" y="58" width="16" height="10" rx="1"/><rect x="234" y="58" width="16" height="10" rx="1"/><rect x="258" y="58" width="16" height="10" rx="1"/><rect x="282" y="58" width="16" height="10" rx="1"/><rect x="306" y="58" width="16" height="10" rx="1"/><rect x="330" y="58" width="12" height="10" rx="1"/>
+                <rect x="18" y="78" width="16" height="10" rx="1"/><rect x="42" y="78" width="16" height="10" rx="1"/><rect x="66" y="78" width="16" height="10" rx="1"/><rect x="90" y="78" width="16" height="10" rx="1"/><rect x="114" y="78" width="16" height="10" rx="1"/><rect x="138" y="78" width="16" height="10" rx="1"/><rect x="162" y="78" width="16" height="10" rx="1"/><rect x="186" y="78" width="16" height="10" rx="1"/><rect x="210" y="78" width="16" height="10" rx="1"/><rect x="234" y="78" width="16" height="10" rx="1"/><rect x="258" y="78" width="16" height="10" rx="1"/><rect x="282" y="78" width="16" height="10" rx="1"/><rect x="306" y="78" width="16" height="10" rx="1"/><rect x="330" y="78" width="12" height="10" rx="1"/>
+                <rect x="18" y="98" width="16" height="10" rx="1"/><rect x="42" y="98" width="16" height="10" rx="1"/><rect x="66" y="98" width="16" height="10" rx="1"/><rect x="90" y="98" width="16" height="10" rx="1"/><rect x="114" y="98" width="16" height="10" rx="1"/><rect x="138" y="98" width="16" height="10" rx="1"/><rect x="162" y="98" width="16" height="10" rx="1"/><rect x="186" y="98" width="16" height="10" rx="1"/><rect x="210" y="98" width="16" height="10" rx="1"/><rect x="234" y="98" width="16" height="10" rx="1"/><rect x="258" y="98" width="16" height="10" rx="1"/><rect x="282" y="98" width="16" height="10" rx="1"/><rect x="306" y="98" width="16" height="10" rx="1"/><rect x="330" y="98" width="12" height="10" rx="1"/>
+              </g>
+            </svg>
+            <p class="monolith-caption">Every amber block is a passing CI check — fuzzing, govulncheck, golangci-lint, race tests, and Cosign signing.</p>
+          </div>
+        </div>
+
+        <div class="proof-metrics">
+          <div>
+            <div class="proof-val">0.33 s</div>
+            <div class="proof-desc">OpenMachine snapshot wake + SSH reconnect (<code>1024 MiB</code>)</div>
+            <div class="proof-date">Live Firecracker KVM CI</div>
+          </div>
+          <div>
+            <div class="proof-val">24.6 ms</div>
+            <div class="proof-desc"><code>BenchmarkDiamondBlast</code> on 6,001 nodes (down from 41.8 ms, −41.2%)</div>
+            <div class="proof-date">chainrisk v0.6.0+, Go stdlib</div>
+          </div>
+          <div>
+            <div class="proof-val">50,000 nodes</div>
+            <div class="proof-desc">Max set-delta PR diff tracked cleanly with exact newly impacted sets</div>
+            <div class="proof-date">chainrisk v1.2.0, 2026-12-30</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three products (flat hairline columns) -->
+    <section id="products" class="section">
+      <div class="container">
+        <h2 class="section-title">The three products</h2>
+        <p class="section-lead">Each tool stands alone. Together they cover isolation, deterministic risk gating, and developer-ready explanations.</p>
+        <div class="rule-grid-3">
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>chainrisk CLI</h3>
+              <span class="version-tag">v1.2.1</span>
+            </div>
+            <p>Offline SBOM blast-radius, license/copyleft detection, EPSS &amp; CISA KEV scoring, and cross-service <code>fleet</code> mode.</p>
+            <ul>
+              <li>SPDX 2.3/3.0 &amp; CycloneDX 1.4–1.7 JSON</li>
+              <li>Policy profiles: <code>strict</code>, <code>balanced</code>, <code>audit-only</code></li>
+              <li>SARIF v2.1.0, Mermaid, Markdown &amp; DOT</li>
+              <li>Cosign-signed binaries &amp; GHCR container</li>
+            </ul>
+            <div class="rule-links">
+              <a href="docs.html#chainrisk-cli">Docs</a>
+              <a href="https://github.com/Chain-Risk/chainrisk" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>ChainRisk-Lens</h3>
+              <span class="version-tag">v1.0.0</span>
+            </div>
+            <p>CycloneDX impact analysis paired with optional evidence-validated AI explanations across local and BYOC providers.</p>
+            <ul>
+              <li><code>analyze</code> runs offline with zero network calls</li>
+              <li>Free local Ollama &amp; fine-tuned models (no login)</li>
+              <li>BYOC: Claude, GPT, Grok, Gemini &amp; vLLM</li>
+              <li>Hidden TTY login &amp; <code>0600</code> local store</li>
+            </ul>
+            <div class="rule-links">
+              <a href="docs.html#chainrisk-lens">Docs</a>
+              <a href="https://github.com/Chain-Risk/ChainRisk-Lens" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>OpenMachine</h3>
+              <span class="version-tag">v1.0.x</span>
+            </div>
+            <p>Hardware-isolated personal Linux workstation built on Wolfi OS, Firecracker KVM microVMs, <code>AF_VSOCK</code>, and a Web Desktop.</p>
+            <ul>
+              <li>1.11 s cold boot · 0.33 s snapshot wake</li>
+              <li>CoW <code>fork</code>, checkpoints &amp; persistent <code>/home/dev</code></li>
+              <li>RAM-only secrets &amp; optional Jailer sandbox</li>
+              <li>FinOps Snapshot-on-Idle hibernation</li>
+            </ul>
+            <div class="rule-links">
+              <a href="docs.html#openmachine">Docs</a>
+              <a href="https://github.com/Chain-Risk/OpenMachine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Status -->
+    <section id="status" class="section">
+      <div class="container split-2">
+        <div>
+          <h2 class="section-title">How far it is</h2>
+          <p class="section-lead" style="margin-bottom:0;">
+            Every tool, its current release state, and what comes next — no vague roadmap claims.
+          </p>
+        </div>
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <span class="status-label"><span class="glyph glyph-done" aria-hidden="true"></span>Shipped &amp; signed</span>
+            <p><code>chainrisk</code> CLI v1.2.1 (with Marketplace-ready <code>action.yml</code>), <code>ChainRisk-Lens</code> v1.0.0 draft release (15 signed assets), and this GitHub Pages site.</p>
+          </div>
+          <div class="hairline-row">
+            <span class="status-label"><span class="glyph glyph-wip" aria-hidden="true"></span>In active work</span>
+            <p><code>OpenMachine</code> v1.0.x (passing live Firecracker KVM CI), publishing the free GitHub Marketplace Action listing, and expanding evaluation fixtures.</p>
+          </div>
+          <div class="hairline-row">
+            <span class="status-label"><span class="glyph glyph-plan" aria-hidden="true"></span>Planned</span>
+            <p>Live global CVE &amp; deprecation sync worker (NVD, OSV, GHSA, KEV, EPSS, EOL), fine-tuned LoRA/GGUF weights for Lens, and code-level PR diff comments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Org Blogs -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">From the engineering blog</h2>
+        <p class="section-lead">Two release posts covering everything new in <code>chainrisk v1.2.0</code>. <a href="blog.html">All posts →</a></p>
+        <div class="hairline-list">
+          <article class="blog-row">
+            <span class="blog-row-date">2026-12-30</span>
+            <div>
+              <h3><a href="blog/chainrisk-v1-2-release.html">Introducing chainrisk v1.2.0: License Governance, Offline EPSS &amp; KEV, and Fleet Analysis</a></h3>
+              <p>SPDX &amp; CycloneDX copyleft detection, <code>--fail-on-copyleft</code>, offline exploit-intel enrichment, <code>chainrisk fleet</code>, policy profiles, and keyless Cosign GHCR image signing.</p>
+              <div class="blog-tags"><span>release</span><span>v1.2.0</span><span>security</span></div>
             </div>
           </article>
-
-          <article class="card blog-card">
-            <div class="blog-meta">
-              <span class="tag">Architecture</span>
-              <time datetime="2026-12-30">2026-12-30</time>
-              <span>6 min read</span>
-            </div>
-            <h3><a href="blog/offline-intel-and-fleet-scale.html">Zero-Network Risk Intelligence: Scaling chainrisk v1.2.0 From Single PRs to Fleets</a></h3>
-            <p>How we enrich blast-radius scores with FIRST EPSS and CISA KEV while maintaining zero <code>net/http</code> imports, OpenVEX suppression guarantees, and 50,000-node diff scaling.</p>
-            <div class="card-footer">
-              <a href="blog/offline-intel-and-fleet-scale.html">Read article →</a>
+          <article class="blog-row">
+            <span class="blog-row-date">2026-12-30</span>
+            <div>
+              <h3><a href="blog/offline-intel-and-fleet-scale.html">Zero-Network Risk Intelligence: Scaling chainrisk v1.2.0 From Single PRs to Fleets</a></h3>
+              <p>Why we keep zero <code>net/http</code> imports in CI, how EPSS/KEV boosts stay capped at <code>1.4×</code>, OpenVEX overrides, and scaling set-delta PR diffs to 50,000 nodes.</p>
+              <div class="blog-tags"><span>architecture</span><span>v1.2.0</span><span>performance</span></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <!-- Where to start -->
+    <section class="section">
+      <div class="container split-2">
+        <div>
+          <h2 class="section-title">Where to start</h2>
+        </div>
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <a class="dir-title" href="docs.html#chainrisk-cli">I want to scan an SBOM</a>
+            <p>Install <code>chainrisk</code> CLI, run <code>metrics</code>, <code>blast --score</code>, or gate PRs with SARIF.</p>
+          </div>
+          <div class="hairline-row">
+            <a class="dir-title" href="docs.html#lens-auth">I want AI PR explanations</a>
+            <p>Use local Ollama / fine-tuned models free, or sign in with Claude, GPT, Grok, or Gemini.</p>
+          </div>
+          <div class="hairline-row">
+            <a class="dir-title" href="docs.html#openmachine">I want isolated dev microVMs</a>
+            <p>Build Wolfi OS Firecracker images with SPDX SBOMs and 0.33 s snapshot wake.</p>
+          </div>
+          <div class="hairline-row">
+            <a class="dir-title" href="blog/chainrisk-v1-2-release.html">I want the v1.2.0 release notes</a>
+            <p>Read both articles explaining license governance, offline intel, and fleet scaling.</p>
+          </div>
+          <div class="hairline-row">
+            <a class="dir-title" href="docs.html#security">I care about security boundaries</a>
+            <p>Zero deps, <code>os.Root</code>, <code>O_NOFOLLOW</code>, atomic writes, terminal sanitization, and Cosign.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Mascot -->
+    <section class="section section-tight">
       <div class="container">
-        <div class="community-row">
+        <div class="closing-row">
           <img class="mascot-img" src="assets/oswald.jpg" alt="Oswald the Octopus, mascot of Chain-Risk">
           <div>
-            <p class="eyebrow">Open Governance &amp; Community</p>
-            <h2>Built in the open with Oswald watching every edge.</h2>
-            <p style="color: var(--ink-secondary); max-width: 60ch;">
-              All Chain-Risk repositories are Apache 2.0 licensed, enforce DCO sign-off (<code>git commit -s</code>), and share organization-wide governance, security disclosure, and contribution standards.
+            <h2 style="margin:0 0 0.45rem; font-size:1.35rem; letter-spacing:-0.02em;">Built in the open</h2>
+            <p style="margin:0; color:var(--ink-secondary); max-width:56ch;">
+              All Chain-Risk repositories are Apache 2.0 licensed with DCO sign-off (<code>git commit -s</code>), open governance, and transparent CI checks. Oswald keeps an eye on every edge.
             </p>
-            <div class="pill-links">
-              <a class="pill-link" href="https://github.com/Chain-Risk/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
-              <a class="pill-link" href="https://github.com/Chain-Risk/.github/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Policy</a>
-              <a class="pill-link" href="https://github.com/Chain-Risk/.github/blob/main/GOVERNANCE.md" target="_blank" rel="noopener">Governance</a>
-              <a class="pill-link" href="https://github.com/Chain-Risk/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
-            </div>
           </div>
         </div>
       </div>
@@ -240,13 +466,51 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Chain-Risk · Licensed under Apache 2.0</span>
-      <div class="footer-links">
-        <a href="docs.html">Docs</a>
-        <a href="blog.html">Blog</a>
-        <a href="https://github.com/Chain-Risk" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Chain-Risk/chainrisk/releases/latest" target="_blank" rel="noopener">Releases</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+                <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="3.2" style="color:var(--accent)"/>
+                <rect x="20.5" y="10.5" width="7" height="7" rx="1" fill="var(--amber)"/>
+              </svg>
+            </span>
+            <span>Chain-Risk</span>
+          </a>
+          <p style="margin:0.7rem 0 0; max-width:28ch; font-size:0.84rem;">Deterministic supply-chain security tools and isolated dev infrastructure.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="docs.html#chainrisk-cli">chainrisk CLI</a></li>
+            <li><a href="docs.html#chainrisk-lens">ChainRisk-Lens</a></li>
+            <li><a href="docs.html#openmachine">OpenMachine</a></li>
+            <li><a href="https://github.com/Chain-Risk/chainrisk/releases/latest" target="_blank" rel="noopener">Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="blog.html">Engineering Blog</a></li>
+            <li><a href="docs.html#security">Security Model</a></li>
+            <li><a href="https://github.com/Chain-Risk" target="_blank" rel="noopener">GitHub Org</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Governance</h4>
+          <ul>
+            <li><a href="https://github.com/Chain-Risk/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></li>
+            <li><a href="https://github.com/Chain-Risk/.github/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Policy</a></li>
+            <li><a href="https://github.com/Chain-Risk/.github/blob/main/GOVERNANCE.md" target="_blank" rel="noopener">Governance</a></li>
+            <li><a href="https://github.com/Chain-Risk/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Chain-Risk</span>
+        <span>Apache License 2.0 · DCO signed</span>
       </div>
     </div>
   </footer>
